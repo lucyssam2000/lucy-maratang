@@ -678,8 +678,8 @@ body.low-mode .team{gap:clamp(4px, .7vh, 8px)}
       </div>
 
       <div class="optRow timeRow" role="group" aria-label="시간 고르기">
-        <button class="segBtn timeBtn" data-sec="30" type="button">30초</button>
-        <button class="segBtn timeBtn sel" data-sec="60" type="button">1분</button>
+        <button class="segBtn timeBtn sel" data-sec="30" type="button">30초</button>
+        <button class="segBtn timeBtn" data-sec="60" type="button">1분</button>
         <button class="segBtn timeBtn" data-sec="120" type="button">2분</button>
       </div>
 
@@ -740,9 +740,9 @@ body.low-mode .team{gap:clamp(4px, .7vh, 8px)}
 <!-- ============ 결과 화면 ============ -->
 <div id="endOverlay">
   <div id="endCard" role="dialog" aria-label="라운드 결과">
-    <div class="end-chef" aria-label="꼬마 요리사 전루시">
-      <div class="end-chef-disc"><img src="assets/chef-lucy.png" alt="꼬마 요리사 전루시" draggable="false"></div>
-      <div class="end-chef-ribbon">꼬마 요리사 <b>전루시</b></div>
+    <div class="end-chef" aria-label="꼬마 요리사">
+      <div class="end-chef-disc"><img src="assets/chef-lucy.png" alt="꼬마 요리사" draggable="false"></div>
+      <div class="end-chef-ribbon">꼬마 요리사</div>
     </div>
     <div id="endEmoji">🎉🍜🎉</div>
     <div id="winPhrase">승리!</div>
@@ -792,9 +792,9 @@ const DEFAULT_NAMES = ["사천 마라탕", "북경 마라탕"];
 const LS_SETTINGS = "maratang-settings-v1";
 const LS_SCORE = "maratang-score-v1";
 
-const settings = { names: [...DEFAULT_NAMES], duration: 60, ingCount: 4, spiceMode: 0, low: false };
+const settings = { names: [...DEFAULT_NAMES], duration: 30, ingCount: 4, spiceMode: 0, low: false };
 const state = {
-  screen: "start", duration: 60, remain: 60, playing: false, paused: false,
+  screen: "start", duration: 30, remain: 30, playing: false, paused: false,
   hurryShown: false, lastTickSec: -1, timerInt: null, endAt: 0, pauseLeft: 0,
   cum: [0, 0], wins: [0, 0], teams: [], ingCount: 4, spiceMode: 0, low: false
 };
