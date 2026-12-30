@@ -37,6 +37,22 @@ body{
   background:#7e1d16; user-select:none; -webkit-user-select:none;
   -webkit-touch-callout:none; touch-action:none; overscroll-behavior:none;
 }
+/* 인게임 화면 완전 고정: 게임 화면 진입 시 html·body에 in-game 클래스(종료/홈으로 시 원복) */
+html.in-game, body.in-game{
+  position:fixed !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100dvh !important;
+  max-width:100vw !important;
+  overflow:hidden !important;
+  overscroll-behavior:none !important;
+  overscroll-behavior-x:none !important;
+  overscroll-behavior-y:none !important;
+  touch-action:none !important;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
 button{font-family:inherit;cursor:pointer;touch-action:none;border:none;background:none;color:inherit;padding:0}
 img{pointer-events:none;-webkit-user-drag:none}
 
@@ -1516,6 +1532,11 @@ function showScreen(name) {
   $("game").classList.toggle("on", name === "game");
   document.body.classList.toggle("screen-start", name === "start");
   document.body.classList.toggle("screen-game", name === "game");
+  // 인게임 화면 완전 고정: 게임 화면일 때만 html·body에 in-game 잠금 적용, 시작 화면으로 돌아오면 원복
+  const lock = name === "game";
+  document.documentElement.classList.toggle("in-game", lock);
+  document.body.classList.toggle("in-game", lock);
+  if (lock && (window.scrollX || window.scrollY)) window.scrollTo(0, 0);
   $("pauseBtn").style.display = name === "game" ? "inline-flex" : "none";
   const timer = $("timer");
   if (name === "start") {
@@ -1781,18 +1802,58 @@ $("fsBtn").addEventListener("click", () => {
 });
 
 /* ============================================================
-   터치 잠금 (길게 누르기 메뉴 · 핀치 · 드래그 · 스크롤 밀림)
+   터치 잠금 (길게 누르기 메뉴 · 핀치 · 드래그 · 스크롤 밀림 · 스와이프 뒤로가기 · 휠)
+   인게임 중에는 어떤 드래그·터치로도 화면이 날아가거나 밀리지 않아야 한다.
    ============================================================ */
-document.addEventListener("contextmenu", e => { if (e.target.tagName !== "INPUT") e.preventDefault(); });
-document.addEventListener("auxclick", e => e.preventDefault());
-document.addEventListener("selectstart", e => { if (e.target.tagName !== "INPUT") e.preventDefault(); });
-document.addEventListener("dragstart", e => e.preventDefault());
-document.addEventListener("gesturestart", e => e.preventDefault());
-document.addEventListener("dblclick", e => { if (e.target.tagName !== "INPUT") e.preventDefault(); });
-document.addEventListener("touchmove", e => { if (e.target.tagName !== "INPUT") e.preventDefault(); }, { passive: false });
+const isEditableTarget = el => {
+  if (!el || !el.tagName) return false;
+  const tag = el.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable === true;
+};
+const inGameLock = () => document.documentElement.classList.contains("in-game") || document.body.classList.contains("in-game");
+const blockEvt = e => { e.preventDefault(); return false; };
+// 인게임 중에는 어떤 요소 위에서도 무조건 차단(게임 화면엔 입력칸이 없음).
+// 시작 화면에서는 팀 이름 입력칸만 예외로 허용.
+const guardEditable = fn => e => { if (!inGameLock() && isEditableTarget(e.target)) return; fn(e); };
+
+// 길게 누르기 메뉴 · 더블탭 확대
+document.addEventListener("contextmenu", blockEvt, { passive: false });
+window.addEventListener("contextmenu", blockEvt, { passive: false });
+document.addEventListener("auxclick", blockEvt, { passive: false });
+// 텍스트 선택 · 이미지/요소 드래그
+["selectstart", "dragstart", "dblclick"].forEach(type => {
+  document.addEventListener(type, guardEditable(blockEvt), { passive: false });
+  window.addEventListener(type, guardEditable(blockEvt), { passive: false });
+});
+// 핀치 줌·회전 제스처 (iOS Safari)
+["gesturestart", "gesturechange", "gestureend"].forEach(type => {
+  document.addEventListener(type, blockEvt, { passive: false });
+  window.addEventListener(type, blockEvt, { passive: false });
+});
+// 두 손가락 이상 터치(핀치·멀티터치 확대) 차단
+const blockMultiTouch = e => { if (e.touches && e.touches.length > 1) blockEvt(e); };
+document.addEventListener("touchstart", blockMultiTouch, { passive: false });
+window.addEventListener("touchstart", blockMultiTouch, { passive: false });
+// touchmove: 인게임 중 무조건 preventDefault → 스크롤·당겨서 새로고침·화면 밀림·스와이프 뒤로가기 차단
+const onTouchMove = e => {
+  if (inGameLock()) { blockEvt(e); return; }
+  if (isEditableTarget(e.target)) return;
+  if (e.cancelable) blockEvt(e);
+};
+document.addEventListener("touchmove", onTouchMove, { passive: false });
+window.addEventListener("touchmove", onTouchMove, { passive: false });
+// wheel: 인게임 중 스크롤·핀치(ctrl+wheel) 무조건 차단, 시작 화면에서도 핀치줌은 차단
+const onWheel = e => {
+  if (inGameLock() || e.ctrlKey || e.metaKey) blockEvt(e);
+};
+window.addEventListener("wheel", onWheel, { capture: true, passive: false });
+document.addEventListener("wheel", onWheel, { capture: true, passive: false });
+// 혹시라도 스크롤이 밀리면 즉시 0으로 되돌림
+document.addEventListener("scroll", () => { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); }, { capture: true, passive: true });
+window.addEventListener("scroll", () => { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); }, { passive: true });
 document.addEventListener("visibilitychange", () => { if (document.hidden && state.playing && !state.paused) togglePause(); });
 document.addEventListener("keydown", e => {
-  if (e.key === " " && e.target.tagName !== "INPUT") e.preventDefault();
+  if (e.key === " " && !isEditableTarget(e.target)) e.preventDefault();
 });
 
 /* ============================================================
