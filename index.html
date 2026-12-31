@@ -167,9 +167,9 @@ body.screen-start #timer.brand{background:rgba(74,18,10,.45); border-color:rgba(
 
 #startPanel{
   flex:1 1 0; min-width:0; min-height:0; background:#fff8ea; border-radius:28px;
-  border:3px solid #e2ac42; padding:clamp(10px, 1.8vh, 20px) clamp(12px, 1.9vw, 30px) clamp(11px, 1.8vh, 20px);
+  border:3px solid #e2ac42; padding:clamp(8px, 1.45vh, 17px) clamp(12px, 1.9vw, 30px) clamp(9px, 1.5vh, 17px);
   box-shadow:inset 0 0 0 2px rgba(247,211,107,.85), inset 0 0 0 4px rgba(179,39,26,.35), var(--shadow);
-  display:flex; flex-direction:column; gap:clamp(5px, 1vh, 11px); overflow:hidden;
+  display:flex; flex-direction:column; gap:clamp(4px, .85vh, 10px); overflow:hidden;
   background-image:radial-gradient(rgba(200,120,60,.10) 1.2px, transparent 1.3px); background-size:18px 18px;
 }
 h1{
@@ -253,13 +253,13 @@ h1 .h1-main{display:block; line-height:1.05}
 }
 #resetCum.arm{color:#e23b2e; font-weight:800; text-decoration:none; background:#ffe3d9}
 
-#ingPreview{display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(2px, .5vh, 6px) 4px; justify-items:center; align-items:center; flex:0 0 auto; padding:0 2px; margin:auto 0}
-#ingPreview img{width:clamp(40px, 8.1vmin, 92px); height:clamp(40px, 8.1vmin, 92px); object-fit:contain; filter:drop-shadow(0 3px 3px rgba(90,40,10,.3)) saturate(1.06)}
+#ingPreview{display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(2px, .5vh, 6px) 4px; justify-items:center; align-items:center; align-content:center; flex:1 1 auto; min-height:0; overflow:hidden; padding:0 2px; margin:0}
+#ingPreview img{width:clamp(36px, 6.9vmin, 86px); height:clamp(36px, 6.9vmin, 86px); object-fit:contain; filter:drop-shadow(0 3px 3px rgba(90,40,10,.3)) saturate(1.06)}
 
 #startBtn{
   margin-top:0; flex:0 0 auto; font-family:var(--font-title); font-size:clamp(23px, 4.3vmin, 42px); color:#fff;
   background:linear-gradient(180deg,#f0512f,#cf2c17); border-radius:999px;
-  padding:clamp(7px, 1.35vh, 14px) 0; box-shadow:0 6px 0 #8f1d12,0 14px 26px rgba(160,30,10,.4);
+  padding:clamp(6px, 1.2vh, 13px) 0; box-shadow:0 6px 0 #8f1d12,0 14px 26px rgba(160,30,10,.4);
   letter-spacing:1px; border:2px solid rgba(255,220,160,.4); text-shadow:0 2px 0 rgba(120,20,5,.4);
 }
 #startBtn:active{transform:translateY(4px); box-shadow:0 2px 0 #8f1d12}
@@ -627,6 +627,52 @@ body.low-mode .team{gap:clamp(4px, .7vh, 8px)}
 @media (prefers-reduced-motion: reduce){
   .steam i,#timer.hurry,.spiceBtn.need,.spiceRow.need::before{animation:none}
 }
+
+/* ============================================================
+   👤 1인 모드 플레이 (기본은 2인 대결 그대로 · 연습할 때만 켜짐)
+   ============================================================ */
+.solo-btn{
+  flex:0 0 auto; align-self:center; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  font-family:var(--font-title); font-weight:400; font-size:clamp(15px, 2.7vmin, 26px); color:#7e1d16;
+  background:#fff; border:3px solid var(--gold-l); border-radius:999px;
+  padding:clamp(4px,.85vh,9px) clamp(18px,2.6vw,34px);
+  box-shadow:0 4px 0 #e3c491; white-space:nowrap; letter-spacing:.5px;
+}
+.solo-btn:active{transform:translateY(3px); box-shadow:0 1px 0 #e3c491}
+/* 1인: 상대 팀 패널을 숨기고 1팀 무대를 화면 가득 */
+body.solo-mode #cumMini{display:none}
+body.solo-mode .team.b{display:none}
+body.solo-mode .teamCum{display:none}
+body.solo-mode .bowl{height:min(100%, 44vh)}
+@media (min-aspect-ratio: 4/5){
+  /* 가로 전자칠판: 1팀 무대는 패널 전체로 넓어지되, 안쪽 내용은 가운데 1120px 안에서 균형 있게 */
+  body.solo-mode #arena .team.a{padding-left:max(clamp(7px,1vw,16px), calc((100% - 1120px) / 2)); padding-right:max(clamp(7px,1vw,16px), calc((100% - 1120px) / 2))}
+}
+body.solo-mode .endTeam.b{display:none}
+body.solo-mode .endCum{display:none}
+.solo-record{
+  display:flex; align-items:center; justify-content:center; gap:clamp(5px,1.2vw,14px); flex-wrap:wrap;
+  background:#fff; border:2px dashed #e3c491; border-radius:999px;
+  padding:clamp(4px,.9vh,9px) clamp(12px,2.4vw,26px); margin:0 auto clamp(8px,1.4vh,12px);
+  font-family:var(--font-title); font-size:clamp(14px, 2.6vmin, 26px); color:#8a5a00; max-width:100%;
+}
+.solo-record[hidden]{display:none}
+.solo-record.new{animation:cardIn .5s cubic-bezier(.2,1.4,.4,1)}
+.solo-record .sr-new{color:#b3271a}
+.solo-record .sr-best{color:#8a5a00; white-space:nowrap}
+.solo-record .sr-prev{color:#a06a3c; font-size:.8em; white-space:nowrap}
+@media (max-aspect-ratio: 4/5){
+  .solo-btn{font-size:clamp(12.5px, 2.4dvh, 15px); padding:clamp(3px,.65dvh,6px) 18px; border-width:2.5px; box-shadow:0 3px 0 #e3c491}
+  body.solo-mode .bowl{height:min(100%, 86vw)}
+  body.solo-mode #winPhrase{font-size:clamp(22px, 5.2vw, 28px)}
+  .solo-record{font-size:clamp(12px, 2.5dvh, 15px); padding:3px 10px; gap:5px; margin-bottom:10px}
+}
+/* 1인 모드 버튼이 들어와도 낮은 휴대폰 화면에서 시작 패널과 재료 미리보기가 잘리지 않게 */
+@media (max-aspect-ratio: 4/5) and (max-height: 720px){
+  #heroCard{height:clamp(76px, 15dvh, 150px)}
+  #startPanel{gap:clamp(3px, .7dvh, 6px)}
+  #ingPreview img{width:clamp(22px, 4.7dvh, 40px); height:clamp(22px, 4.7dvh, 40px)}
+}
 </style>
 </head>
 <body class="screen-start">
@@ -722,6 +768,7 @@ body.low-mode .team{gap:clamp(4px, .7vh, 8px)}
       </div>
 
       <button id="startBtn" type="button">🍲 마라탕탕탕</button>
+      <button id="soloBtn" class="solo-btn" type="button" aria-label="1인 모드 플레이">👤 1인 모드 플레이</button>
     </div>
   </section>
 
@@ -738,6 +785,7 @@ body.low-mode .team{gap:clamp(4px, .7vh, 8px)}
   <div id="endCard" role="dialog" aria-label="라운드 결과">
     <div id="endEmoji">🎉🍜🎉</div>
     <div id="winPhrase">승리!</div>
+    <div class="solo-record" id="soloRecord" hidden></div>
     <div class="endRow">
       <div class="endTeam a"><div class="nm" id="endNameA"></div><div class="amt" id="endAmtA"></div><div class="sub" id="endSubA"></div></div>
       <div class="endTeam b"><div class="nm" id="endNameB"></div><div class="amt" id="endAmtB"></div><div class="sub" id="endSubB"></div></div>
@@ -785,6 +833,19 @@ const LS_SETTINGS = "maratang-settings-v1";
 const LS_SCORE = "maratang-score-v1";
 
 const settings = { names: [...DEFAULT_NAMES], duration: 30, ingCount: 4, spiceMode: 0, low: false };
+/* 👤 1인 모드 플레이 (기본은 2인 대결) + localStorage 최고 기록 */
+let solo = false;
+const LS_SOLO_BEST = "maratang-solo-best-v1";
+const soloBest = { bowls: 0 };
+let soloNewRecord = false;
+let soloPrevBest = 0;
+try {
+  const sb = JSON.parse(localStorage.getItem(LS_SOLO_BEST) || "null");
+  if (sb) soloBest.bowls = Math.max(0, parseInt(sb.bowls, 10) || 0);
+} catch (e) {}
+function saveSoloBest() {
+  try { localStorage.setItem(LS_SOLO_BEST, JSON.stringify({ bowls: soloBest.bowls })); } catch (e) {}
+}
 const state = {
   screen: "start", duration: 30, remain: 30, playing: false, paused: false,
   hurryShown: false, lastTickSec: -1, timerInt: null, endAt: 0, pauseLeft: 0,
@@ -1563,10 +1624,12 @@ function renderCum() {
   renderNames();
 }
 
-function startGame() {
+function startGame(mode) {
+  solo = (mode === "solo");
+  document.body.classList.toggle("solo-mode", solo);
   ensureAudio();
   const nameA = teamName(0), nameB = teamName(1);
-  state.teams = [newTeam(0, nameA), newTeam(1, nameB)];
+  state.teams = solo ? [newTeam(0, nameA)] : [newTeam(0, nameA), newTeam(1, nameB)];
   buildArena();
   state.teams.forEach(team => {
     makeOrder(team); renderShelf(team); renderOrder(team); renderBowls(team);
@@ -1613,6 +1676,21 @@ function endGame() {
   stopBgm(); // 결과 화면이 뜨는 즉시 BGM·끓는 소리 완전 정지
   $("hurryBanner").classList.remove("show");
   updatePauseBtn();
+  if (solo) {
+    // 1인 연습: 승패·누적 스코어 대신 내 기록 + 최고 기록 갱신 (2인 전적은 그대로)
+    const a = state.teams[0];
+    soloPrevBest = soloBest.bowls;
+    soloNewRecord = a.bowls > soloBest.bowls;
+    if (soloNewRecord) { soloBest.bowls = a.bowls; saveSoloBest(); }
+    buildSoloResult(a);
+    sfxFanfare();
+    confettiRain();
+    setTimeout(() => speak(a.bowls > 0 ? "연습 끝! 마라탕 " + a.bowls + "그릇 만들었어요!" : "연습 끝! 다음엔 더 많이 만들어 봐요!"), 450);
+    return;
+  }
+  $("soloRecord").hidden = true;
+  $("againBtn").textContent = "🔥 또 하기";
+  $("homeBtn2").textContent = "🏠 처음으로";
   const a = state.teams[0], b = state.teams[1];
   state.cum[0] += a.bowls; state.cum[1] += b.bowls;
   let phrase;
@@ -1634,6 +1712,29 @@ function endGame() {
   setTimeout(() => speak(phrase), 450);
 }
 
+function buildSoloResult(a) {
+  const best = soloBest.bowls;
+  $("winPhrase").textContent = "🎉 연습 완료! 내 기록: " + a.bowls + "그릇";
+  const rec = $("soloRecord");
+  rec.hidden = false;
+  rec.classList.remove("new"); void rec.offsetWidth;
+  if (soloNewRecord) {
+    rec.classList.add("new");
+    rec.innerHTML = '<span class="sr-new">🏆 최고 기록!</span>'
+      + '<span class="sr-best">최고 ' + best + '그릇</span>'
+      + (soloPrevBest > 0 ? '<span class="sr-prev">지난 최고 ' + soloPrevBest + '그릇</span>' : '');
+  } else {
+    rec.innerHTML = '<span class="sr-best">최고 기록: ' + best + '그릇</span>'
+      + (a.bowls === 0 ? '<span class="sr-prev">다음엔 더 많이 담아 봐요!</span>' : '');
+  }
+  $("endNameA").textContent = a.name;
+  $("endAmtA").textContent = bowlText(a.bowls);
+  $("endSubA").textContent = "🏆 최고 기록 " + best + "그릇";
+  $("againBtn").textContent = "🔁 다시 연습";
+  $("homeBtn2").textContent = "👥 2인 대결로";
+  $("endOverlay").classList.add("on");
+}
+
 function goHome() {
   state.playing = false; state.paused = false;
   clearInterval(state.timerInt);
@@ -1641,8 +1742,11 @@ function goHome() {
   $("hurryBanner").classList.remove("show");
   document.querySelectorAll(".confetti").forEach(c => c.remove());
   $("endOverlay").classList.remove("on");
+  $("soloRecord").hidden = true;
   updatePauseBtn();
   $("timer").classList.remove("hurry");
+  solo = false;                       // 연습을 끝내면 기본 2인 대결 세팅으로
+  document.body.classList.remove("solo-mode");
   renderCum();
   showScreen("start");
 }
@@ -1780,8 +1884,9 @@ $("resetCum").addEventListener("click", () => {
   $(id).addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); $(id).blur(); } });
 });
 
-$("startBtn").addEventListener("click", () => { sfxClick(); startGame(); });
-$("againBtn").addEventListener("click", () => { sfxClick(); startGame(); });
+$("startBtn").addEventListener("click", () => { sfxClick(); startGame("duel"); });
+$("soloBtn").addEventListener("click", () => { sfxClick(); startGame("solo"); });
+$("againBtn").addEventListener("click", () => { sfxClick(); startGame(solo ? "solo" : "duel"); });
 $("homeBtn").addEventListener("click", goHome);
 $("homeBtn2").addEventListener("click", goHome);
 $("xBtn").addEventListener("click", goHome);
@@ -1874,6 +1979,7 @@ window.__maratang = {
       ambientActive: ambient.active, ambientRunning: !!ambient.timer, ambientBuilt: ambient.built,
       ambientGain: ambient.gain ? +ambient.gain.gain.value.toFixed(4) : 0,
       voices: bgmVoices.size, cum: [...state.cum], wins: [...state.wins],
+      solo, soloNewRecord, soloBest: { ...soloBest },
       bgmScale: BGM_MELODY_NAMES, bgmNotes: BGM_MELODY.map(m => m ? midiFreq(m) : 0),
       teams: state.teams.map(t => ({
         name: t.name, bowls: t.bowls, order: [...t.order], got: { ...t.got },
@@ -1882,6 +1988,9 @@ window.__maratang = {
     };
   },
   setRemain(sec) { if (state.playing) { state.remain = sec; state.endAt = performance.now() + sec * 1000; } },
+  startSolo() { startGame("solo"); },
+  startDuel() { startGame("duel"); },
+  setSoloBest(n) { soloBest.bowls = Math.max(0, parseInt(n, 10) || 0); saveSoloBest(); },
   setLow(on) { setLowMode(!!on); },
   resetScore() { state.cum = [0, 0]; state.wins = [0, 0]; saveScore(); renderCum(); }
 };
