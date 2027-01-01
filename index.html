@@ -360,11 +360,13 @@ h1 .h1-main{display:block; line-height:1.05}
 .bowlArt{position:absolute; inset:0; width:100%; height:100%; display:block; overflow:visible; pointer-events:none}
 .bowlFront{z-index:3}
 .bowl.serving{transform:translateX(46%) scale(.92); opacity:0}
-/* 재료는 그릇 입구(국물 타원) 안에만 보이게 잘라 담는다 */
+/* 재료는 그릇 입구 위로 솟아도 윗부분이 잘리지 않게 두고,
+   앞쪽 그릇 테두리(금색 입술) 아래로 흘러내리는 아랫부분만 가린다.
+   → 아래쪽 반원은 앞 테두리 바깥 타원(cx 50%, cy 26.875%, rx 46.5%, ry 15.625%)을 따라 자른다. */
 .bowlFood{
   position:absolute; inset:0; z-index:2; pointer-events:none;
-  clip-path:ellipse(42.5% 18.5% at 50% 26.5%);
-  -webkit-clip-path:ellipse(42.5% 18.5% at 50% 26.5%);
+  clip-path:polygon(0% 0%, 100% 0%, 100% 26.875%, 96.5% 26.875%, 94.92% 30.92%, 90.27% 34.69%, 82.88% 37.92%, 73.25% 40.41%, 62.04% 41.97%, 50% 42.5%, 37.96% 41.97%, 26.75% 40.41%, 17.12% 37.92%, 9.73% 34.69%, 5.08% 30.92%, 3.5% 26.875%, 0% 26.875%);
+  -webkit-clip-path:polygon(0% 0%, 100% 0%, 100% 26.875%, 96.5% 26.875%, 94.92% 30.92%, 90.27% 34.69%, 82.88% 37.92%, 73.25% 40.41%, 62.04% 41.97%, 50% 42.5%, 37.96% 41.97%, 26.75% 40.41%, 17.12% 37.92%, 9.73% 34.69%, 5.08% 30.92%, 3.5% 26.875%, 0% 26.875%);
 }
 .bowlFood img{position:absolute; width:25%; height:26%; object-fit:contain;
   filter:drop-shadow(0 4px 5px rgba(60,5,0,.55)); animation:plop .3s cubic-bezier(.2,1.5,.4,1)}
@@ -511,8 +513,10 @@ h1 .h1-main{display:block; line-height:1.05}
 .confetti{position:fixed; top:-40px; z-index:1; pointer-events:none; will-change:transform}
 
 /* ============ 1학년 낮춤 모드 (화면 높이 낮추기) ============ */
-body.low-mode .spiceRow{order:5}
-body.low-mode .shelf{order:4; gap:clamp(3px, .6vmin, 8px)}
+/* 화면(폰·전자칠판)과 1인·2인 모드 모두에서 맵기 버튼이 항상 재료 선반 위에 오도록 순서를 바꾸지 않는다.
+   낮춤 모드에서도 맵기 버튼은 제자리(재료 위)에 있음을 아이들이 찾기 쉽게 유지. */
+body.low-mode .spiceRow{order:0}
+body.low-mode .shelf{order:0; gap:clamp(3px, .6vmin, 8px)}
 body.low-mode .spiceBtn{min-height:clamp(42px, 6.8vmin, 78px)}
 body.low-mode .ingBtn img{height:clamp(42px, 9.2vmin, 104px)}
 body.low-mode .ingBtn{border-radius:15px; min-height:48px}
