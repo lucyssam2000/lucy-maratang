@@ -137,7 +137,7 @@ body.screen-start #timer.brand{background:rgba(74,18,10,.45); border-color:rgba(
 .screen.on{display:flex}
 
 /* ============ 시작 화면 ============ */
-#start{flex-direction:row; gap:clamp(10px, 1.1vw, 16px); padding:4px clamp(10px, 1.4vw, 18px) clamp(10px, 1.5vh, 18px); align-items:stretch; min-height:0}
+#start{flex-direction:row; gap:clamp(10px, 1.1vw, 16px); padding:4px clamp(10px, 1.4vw, 18px) calc(clamp(10px, 1.5vh, 18px) + 30px); align-items:stretch; min-height:0}
 #heroCard{
   flex:1.18 1 0; min-width:0; min-height:0; border-radius:28px; overflow:hidden; position:relative;
   box-shadow:0 0 0 2.5px #e9b949, 0 0 0 4.5px #7e1d16, var(--shadow);
@@ -209,6 +209,8 @@ h1 .h1-main{display:block; line-height:1.05}
 .segBtn.sel small{color:#ffe9c9}
 .timeBtn.sel{background:#e23b2e; border-color:#b3271a; box-shadow:0 3px 0 #8f1d12}
 .diffBtn.sel{background:#f0512f; border-color:#b3271a; box-shadow:0 3px 0 #8f1d12}
+.modeBtn{font-size:clamp(11px, 2.05vmin, 19px); letter-spacing:-.02em; padding-left:1px; padding-right:1px}
+.modeBtn.sel{background:#7a4fd0; border-color:#56339f; box-shadow:0 3px 0 #41257c; color:#fff}
 
 .spicePickBtn{
   flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
@@ -541,8 +543,8 @@ body.low-mode .team{gap:clamp(4px, .7vh, 8px)}
   body.screen-start #timer.brand{font-size:clamp(11.5px, 3.5vw, 13px); padding:5px 10px}
   .cum-mini{padding:4px 8px; font-size:13px}
 
-  #start{flex-direction:column; gap:clamp(4px, .85dvh, 7px); padding:2px 9px clamp(5px, 1.1dvh, 10px)}
-  #heroCard{flex:0 0 auto; height:clamp(90px, 19dvh, 186px); border-width:3.5px; border-radius:20px}
+  #start{flex-direction:column; gap:clamp(4px, .85dvh, 7px); padding:2px 9px calc(clamp(5px, 1.1dvh, 10px) + 34px)}
+  #heroCard{flex:0 0 auto; height:clamp(82px, 16.4dvh, 176px); border-width:3.5px; border-radius:20px}
   #heroCard > img{object-position:center 88%}
   .series-ribbon{font-size:clamp(10.5px, 3.2vw, 12px); padding:3px 10px 3px 8px; top:6px}
   .steamTag{font-size:clamp(10.5px, 3.2vw, 12px); padding:3px 9px; right:6px; bottom:6px}
@@ -677,9 +679,43 @@ body.solo-mode .endCum{display:none}
   #startPanel{gap:clamp(3px, .7dvh, 6px)}
   #ingPreview img{width:clamp(22px, 4.7dvh, 40px); height:clamp(22px, 4.7dvh, 40px)}
 }
+
+/* ============================================================
+   저작권 3종 — ① 연보라 워터마크 · ② 사용 약속 모달 · ③ 하단 안내
+   ============================================================ */
+#copyrightWatermark{position:fixed;inset:-20%;z-index:15;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:64px;transform:rotate(-24deg);-webkit-user-select:none;user-select:none}
+#copyrightWatermark span{font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:800;font-size:18px;letter-spacing:.09em;color:rgba(150,118,208,.055);white-space:nowrap;line-height:1}
+.promise-modal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 35%,rgba(190,170,255,.42),rgba(58,38,92,.74));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s ease}
+.promise-modal[hidden]{display:none}
+.promise-modal.show{opacity:1}
+.promise-card{width:min(100%,372px);padding:16px 16px 14px;border-radius:28px;text-align:center;background:linear-gradient(180deg,#fffdf9 0%,#f1eaff 100%);border:3.5px solid #b9a6ef;box-shadow:0 10px 0 rgba(110,84,190,.28),0 22px 46px rgba(40,26,80,.5);display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateY(14px) scale(.94);transition:transform .32s cubic-bezier(.25,1.4,.45,1)}
+.promise-modal.show .promise-card{transform:translateY(0) scale(1)}
+.promise-heart{font-size:42px;line-height:1;filter:drop-shadow(0 2px 3px rgba(90,60,160,.3))}
+.promise-title{margin:0;font-weight:800;font-size:27px;line-height:1.1;color:#5b3fa8;letter-spacing:-.01em}
+.promise-pill{display:flex;align-items:center;justify-content:center;width:100%;font-weight:700;font-size:15px;line-height:1.32;padding:8px 8px;border-radius:18px;white-space:nowrap;letter-spacing:-.02em}
+.promise-pill.free{background:#e4f7ea;color:#1f7a4c;border:1.6px solid #a9dfc0}
+.promise-pill.ban{background:#ffe4e8;color:#b3264a;border:1.6px solid #f6b3bc}
+.promise-btn{width:100%;margin-top:2px;font-weight:800;font-size:19px;line-height:1.1;padding:13px 10px 12px;border-radius:999px;color:#fff;background:linear-gradient(180deg,#a892f5 0%,#7c62e0 100%);border:2px solid #5f48bf;box-shadow:0 4px 0 #4a35a0;white-space:nowrap;cursor:pointer;transition:transform .07s,box-shadow .07s}
+.promise-btn:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,0)}
+.promise-note{font-weight:700;font-size:12px;color:#6b5a8a;line-height:1.25;white-space:nowrap}
+.promise-copy{font-weight:600;font-size:10px;color:#9a8cb8;line-height:1.2;white-space:nowrap}
+.copy-line{position:fixed;left:50%;bottom:calc(clamp(3px,.6dvh,8px) + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;text-align:center;pointer-events:none;width:max-content;max-width:100vw;padding:2px 10px;border-radius:12px;background:rgba(255,250,238,.68);color:rgba(84,52,28,.9);text-shadow:0 1px 0 rgba(255,252,240,.9);font-family:'Pretendard','Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(7.5px,min(2.02vw,1.22dvh),10px);letter-spacing:-.01em;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:1px}
+.copy-line span{white-space:nowrap}
 </style>
 </head>
 <body class="screen-start">
+<div id="copyrightWatermark" aria-hidden="true"></div>
+<div id="promiseModal" class="promise-modal" role="dialog" aria-modal="true" aria-labelledby="promiseTitle" hidden>
+  <div class="promise-card">
+    <div class="promise-heart" aria-hidden="true">💜</div>
+    <h2 class="promise-title" id="promiseTitle">사용 약속</h2>
+    <div class="promise-pill free">학교 · 유치원 · 가정에서는<br>마음껏 무료로 놀 수 있어요</div>
+    <div class="promise-pill ban">유료 강의 · 학원 사용과<br>재배포는 하지 않기로 약속해요</div>
+    <button id="promiseOk" class="promise-btn" type="button">약속하고 들어가기</button>
+    <div class="promise-note">유료 강의·기관 사용은 인스타 DM 문의</div>
+    <div class="promise-copy">© <span class="js-year">2027</span> 루시쌤 (@lucy_ssam_2000)</div>
+  </div>
+</div>
 <div id="app">
   <header id="topbar">
     <div class="tb-left">
@@ -691,7 +727,7 @@ body.solo-mode .endCum{display:none}
     </div>
     <div class="tb-right">
       <button class="pillbtn iconbtn" id="pauseBtn" aria-label="일시정지" title="일시정지" type="button" style="display:none">⏸</button>
-      <button class="pillbtn iconbtn" id="soundBtn" aria-label="소리 켜기 끄기" title="소리 켜기 끄기" type="button">🔊</button>
+      <button class="pillbtn iconbtn" id="soundBtn" aria-label="소리 켜기 끄기" title="소리 켜기 끄기" aria-pressed="false" type="button">🔇</button>
       <button class="pillbtn iconbtn" id="lowBtn" aria-label="화면 높이 낮추기 (1학년)" title="화면 높이 낮추기 (키 작은 친구용)" aria-pressed="false" type="button"><span class="lt-ico">📏</span><span class="lbl">낮춤</span></button>
       <button class="pillbtn iconbtn" id="fsBtn" aria-label="전체화면" title="전체화면" type="button">⛶</button>
       <button class="pillbtn iconbtn" id="xBtn" aria-label="끝내기" title="끝내기" type="button">✕</button>
@@ -723,10 +759,10 @@ body.solo-mode .endCum{display:none}
         </div>
       </div>
 
-      <div class="optRow timeRow" role="group" aria-label="시간 고르기">
-        <button class="segBtn timeBtn sel" data-sec="30" type="button">30초</button>
-        <button class="segBtn timeBtn" data-sec="60" type="button">1분</button>
-        <button class="segBtn timeBtn" data-sec="120" type="button">2분</button>
+      <div class="optRow modeRow" id="modeSeg" role="group" aria-label="플레이 모드 고르기">
+        <span class="optLabel">모드</span>
+        <button class="segBtn modeBtn sel" data-mode="solo" type="button">👤 1인 플레이 모드</button>
+        <button class="segBtn modeBtn" data-mode="duel" type="button">👥 2인 플레이 모드</button>
       </div>
 
       <div class="optRow diffRow" role="group" aria-label="난이도 고르기">
@@ -736,6 +772,19 @@ body.solo-mode .endCum{display:none}
         <button class="segBtn diffBtn" data-count="7" type="button">상<small>재료 7개</small></button>
       </div>
 
+      <div class="optRow timeRow" role="group" aria-label="시간 고르기">
+        <span class="optLabel">시간</span>
+        <button class="segBtn timeBtn sel" data-sec="20" type="button">20초</button>
+        <button class="segBtn timeBtn" data-sec="60" type="button">1분</button>
+        <button class="segBtn timeBtn" data-sec="120" type="button">2분</button>
+      </div>
+
+      <div class="optRow heightRow" role="group" aria-label="화면 높이 고르기">
+        <span class="optLabel">화면 높이</span>
+        <button class="segBtn heightBtn sel" data-low="0" type="button">기본</button>
+        <button class="segBtn heightBtn" data-low="1" type="button">⬇️ 낮추기 (1학년)</button>
+      </div>
+
       <div class="optRow spicePickRow" role="group" aria-label="맵기 고르기">
         <span class="optLabel">맵기</span>
         <button class="spicePickBtn sel" data-spice="0" type="button" title="주문마다 맵기가 골고루 나와요"><span class="dice">🎲</span><span>섞어서</span></button>
@@ -743,12 +792,6 @@ body.solo-mode .endCum{display:none}
         <button class="spicePickBtn" data-spice="2" type="button" title="맵린이 주문만 나와요"><span class="miniChilies" data-n="2"></span><span>맵린이</span></button>
         <button class="spicePickBtn" data-spice="3" type="button" title="맵고수 주문만 나와요"><span class="miniChilies" data-n="3"></span><span>맵고수</span></button>
         <button class="spicePickBtn" data-spice="4" type="button" title="맵부심 주문만 나와요"><span class="miniChilies" data-n="4"></span><span>맵부심</span></button>
-      </div>
-
-      <div class="optRow heightRow" role="group" aria-label="화면 높이 고르기">
-        <span class="optLabel">화면 높이</span>
-        <button class="segBtn heightBtn sel" data-low="0" type="button">기본</button>
-        <button class="segBtn heightBtn" data-low="1" type="button">⬇️ 낮추기 (1학년)</button>
       </div>
 
       <div id="cumBar" aria-label="누적 스코어">
@@ -772,8 +815,12 @@ body.solo-mode .endCum{display:none}
       </div>
 
       <button id="startBtn" type="button">🍲 마라탕탕탕</button>
-      <button id="soloBtn" class="solo-btn" type="button" aria-label="1인 모드 플레이">👤 1인 모드 플레이</button>
     </div>
+  <!-- 저작권 3종 ③ 하단 안내 -->
+  <div class="copy-line">
+    <span>© <span class="js-year">2027</span> 루시쌤 (@lucy_ssam_2000) · 학교·유치원·가정에서 무료로 마음껏 놀아요</span>
+    <span>유료 강의·기관 사용은 인스타 DM 문의</span>
+  </div>
   </section>
 
   <!-- ============ 인게임 ============ -->
@@ -836,9 +883,10 @@ const DEFAULT_NAMES = ["사천 마라탕", "북경 마라탕"];
 const LS_SETTINGS = "maratang-settings-v1";
 const LS_SCORE = "maratang-score-v1";
 
-const settings = { names: [...DEFAULT_NAMES], duration: 30, ingCount: 4, spiceMode: 0, low: false };
-/* 👤 1인 모드 플레이 (기본은 2인 대결) + localStorage 최고 기록 */
+const settings = { names: [...DEFAULT_NAMES], duration: 20, ingCount: 4, spiceMode: 0, low: false };
+/* 👤 1인 플레이 모드 (시작 화면 모드 선택) + localStorage 최고 기록 */
 let solo = false;
+let modeSel = "solo";   /* 시작 화면에서 고른 플레이 모드 — 기본은 왼쪽 첫 버튼(1인 플레이 모드) */
 const LS_SOLO_BEST = "maratang-solo-best-v1";
 const soloBest = { bowls: 0 };
 let soloNewRecord = false;
@@ -851,7 +899,7 @@ function saveSoloBest() {
   try { localStorage.setItem(LS_SOLO_BEST, JSON.stringify({ bowls: soloBest.bowls })); } catch (e) {}
 }
 const state = {
-  screen: "start", duration: 30, remain: 30, playing: false, paused: false,
+  screen: "start", duration: 20, remain: 20, playing: false, paused: false,
   hurryShown: false, lastTickSec: -1, timerInt: null, endAt: 0, pauseLeft: 0,
   cum: [0, 0], wins: [0, 0], teams: [], ingCount: 4, spiceMode: 0, low: false
 };
@@ -861,10 +909,9 @@ function loadStore() {
     const s = JSON.parse(localStorage.getItem(LS_SETTINGS) || "null");
     if (s && typeof s === "object") {
       if (Array.isArray(s.names) && s.names.length === 2) settings.names = s.names.map(n => String(n).slice(0, 8));
-      if ([30, 60, 120].includes(s.duration)) settings.duration = s.duration;
-      if ([4, 5, 7].includes(s.ingCount)) settings.ingCount = s.ingCount;
+      // 시작 화면 기본값(하·20초·기본 화면)은 저장값으로 덮지 않는다 — 페이지를 열 때마다 왼쪽 첫 버튼으로 시작
+      settings.duration = 20; settings.ingCount = 4; settings.low = false;
       if ([0, 1, 2, 3, 4].includes(s.spiceMode)) settings.spiceMode = s.spiceMode;
-      settings.low = !!s.low;
     }
     const sc = JSON.parse(localStorage.getItem(LS_SCORE) || "null");
     if (sc && Array.isArray(sc.cum) && sc.cum.length === 2) state.cum = sc.cum.map(n => Math.max(0, parseInt(n, 10) || 0));
@@ -885,7 +932,7 @@ function saveScore() {
    · 모든 배경음은 bgmBus / ambientBus 를 거쳐 stopBgm() 한 번으로 즉시 정지
    ============================================================ */
 let AC = null, master = null, musicGain = null, bgmBus = null, ambientBus = null;
-let soundOn = true;
+let soundOn = false;   /* 🔇 소리 기본 OFF — 직접 소리 버튼을 눌러야 켜짐 */
 let musicTimer = null, musicStep = 0, nextNoteTime = 0, bgmActive = false;
 let noiseBuf = null;
 const bgmVoices = new Set();
@@ -1127,6 +1174,7 @@ function ambientSync(immediate) {
 
 /* ---------- BGM 시작 / 즉시 정지 ---------- */
 function startBgm() {
+  if (!soundOn) return;   /* 🔇 소리 OFF면 BGM·끓는 소리 시작 안 함 */
   ensureAudio(); if (!AC) return;
   bgmActive = true;
   const t = AC.currentTime;
@@ -1825,6 +1873,7 @@ function setLowMode(on, opts) {
    ============================================================ */
 function applySettingsToUI() {
   $("nameA").value = settings.names[0]; $("nameB").value = settings.names[1];
+  $$(".modeBtn").forEach(b => b.classList.toggle("sel", b.dataset.mode === modeSel));
   $$(".timeBtn").forEach(b => b.classList.toggle("sel", parseInt(b.dataset.sec, 10) === settings.duration));
   $$(".diffBtn").forEach(b => b.classList.toggle("sel", parseInt(b.dataset.count, 10) === settings.ingCount));
   $$(".spicePickBtn").forEach(b => b.classList.toggle("sel", parseInt(b.dataset.spice, 10) === settings.spiceMode));
@@ -1888,8 +1937,14 @@ $("resetCum").addEventListener("click", () => {
   $(id).addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); $(id).blur(); } });
 });
 
-$("startBtn").addEventListener("click", () => { sfxClick(); startGame("duel"); });
-$("soloBtn").addEventListener("click", () => { sfxClick(); startGame("solo"); });
+$$(".modeBtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    modeSel = btn.dataset.mode === "solo" ? "solo" : "duel";
+    $$(".modeBtn").forEach(x => x.classList.toggle("sel", x === btn));
+    sfxClick();
+  });
+});
+$("startBtn").addEventListener("click", () => { sfxClick(); startGame(modeSel); });
 $("againBtn").addEventListener("click", () => { sfxClick(); startGame(solo ? "solo" : "duel"); });
 $("homeBtn").addEventListener("click", goHome);
 $("homeBtn2").addEventListener("click", goHome);
@@ -1899,9 +1954,10 @@ $("lowBtn").addEventListener("click", () => setLowMode(!settings.low, { save: tr
 $("soundBtn").addEventListener("click", () => {
   soundOn = !soundOn;
   $("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+  $("soundBtn").setAttribute("aria-pressed", soundOn ? "true" : "false");
   if (master) master.gain.value = soundOn ? 1 : 0;
-  if (!soundOn) { try { speechSynthesis.cancel(); } catch (e) {} }
-  else ensureAudio();
+  if (!soundOn) { try { speechSynthesis.cancel(); } catch (e) {} stopBgm(); }
+  else { ensureAudio(); if (state.playing && !state.paused) startBgm(); }
 });
 $("fsBtn").addEventListener("click", () => {
   try {
@@ -1960,7 +2016,19 @@ document.addEventListener("wheel", onWheel, { capture: true, passive: false });
 // 혹시라도 스크롤이 밀리면 즉시 0으로 되돌림
 document.addEventListener("scroll", () => { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); }, { capture: true, passive: true });
 window.addEventListener("scroll", () => { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); }, { passive: true });
-document.addEventListener("visibilitychange", () => { if (document.hidden && state.playing && !state.paused) togglePause(); });
+/* 🔇 앱을 나가거나 숨기거나 닫을 때: BGM·끓는 소리·효과음·말소리 전부 즉시 정지 */
+function hardSilence() {
+  try { stopBgm(); } catch (e) {}
+  try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
+  try { if (AC && AC.state === "running") AC.suspend(); } catch (e) {}
+}
+window.addEventListener("pagehide", hardSilence);
+window.addEventListener("beforeunload", hardSilence);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) return;
+  if (state.playing && !state.paused) togglePause();   // 먼저 멈춰서 다시 깨우지 않게
+  hardSilence();                                        // BGM·끓는 소리 정지 + AudioContext suspend
+});
 document.addEventListener("keydown", e => {
   if (e.key === " " && !isEditableTarget(e.target)) e.preventDefault();
 });
@@ -1979,7 +2047,7 @@ window.__maratang = {
       screen: state.screen, playing: state.playing, paused: state.paused,
       remain: +state.remain.toFixed(2), duration: state.duration, ingCount: state.ingCount,
       spiceMode: state.spiceMode, low: state.low, soundOn,
-      bgmActive, musicRunning: !!musicTimer, bgmBusGain: bgmBus ? +bgmBus.gain.value.toFixed(4) : 0,
+      bgmActive, musicRunning: !!musicTimer, bgmBusGain: bgmBus ? +bgmBus.gain.value.toFixed(4) : 0, audioState: AC ? AC.state : null,
       ambientActive: ambient.active, ambientRunning: !!ambient.timer, ambientBuilt: ambient.built,
       ambientGain: ambient.gain ? +ambient.gain.gain.value.toFixed(4) : 0,
       voices: bgmVoices.size, cum: [...state.cum], wins: [...state.wins],
@@ -1998,6 +2066,40 @@ window.__maratang = {
   setLow(on) { setLowMode(!!on); },
   resetScore() { state.cum = [0, 0]; state.wins = [0, 0]; saveScore(); renderCum(); }
 };
+</script>
+<script>
+/* 저작권 3종 — ① 연보라 워터마크 · ② 첫 방문 1회 「사용 약속」 확인 모달 · ③ 하단 안내 */
+(() => {
+  'use strict';
+  const YEAR = 2027, KEY = 'maratang-promise-v1', MARK = '@lucy_ssam_2000';
+  const wm = document.getElementById('copyrightWatermark');
+  if (wm && !wm.childElementCount) {
+    const row = Array(4).fill(MARK).join('      ');
+    let html = '';
+    for (let i = 0; i < 9; i++) html += '<span>' + row + '</span>';
+    wm.innerHTML = html;
+  }
+  document.querySelectorAll('.js-year').forEach(el => { el.textContent = String(YEAR); });
+  const el = document.getElementById('promiseModal');
+  if (!el) return;
+  let stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  if (stored === '1') { el.hidden = true; return; }
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('show'));
+  const btn = document.getElementById('promiseOk');
+  let closed = false;
+  const close = () => {
+    if (el.hidden || closed) return;
+    closed = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    el.classList.remove('show');
+    setTimeout(() => { el.hidden = true; }, 280);
+  };
+  btn.addEventListener('click', close);
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); close(); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') close(); });
+})();
 </script>
 </body>
 </html>
